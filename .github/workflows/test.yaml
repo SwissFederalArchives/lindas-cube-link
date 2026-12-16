@@ -26,9 +26,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: |
-          npm ci
-          node --test test/compare-rdf.test.js
+        run: npm ci
 
       - name: Run tests
         shell: sh
@@ -73,9 +71,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: |
-          npm ci
-          node --test test/compare-rdf.test.js
+        run: npm ci
 
       - name: Run tests
         shell: sh
