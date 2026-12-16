@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 
-const approvals = createRequire(import.meta.url).resolve('approvals/bin/index.js')
+const comparator = fileURLToPath(new URL('./compare-rdf.js', import.meta.url))
 const expected = `@prefix sh: <http://www.w3.org/ns/shacl#> .
 _:report sh:conforms false; sh:result [
   sh:resultPath _:b628; sh:focusNode <urn:cube>;
@@ -24,11 +24,11 @@ _:r sh:result _:other; sh:conforms false .
 `
 
 function verify (t, actual, approved = expected) {
-  const dir = mkdtempSync(join(tmpdir(), 'cube-link-approvals-'))
+  const dir = mkdtempSync(join(tmpdir(), 'cube-link-rdf-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   const file = join(dir, 'report.approved.txt')
   writeFileSync(file, approved)
-  const result = spawnSync(process.execPath, [approvals, 'report', '--outdir', dir, '--reporter', 'gitdiff'], {
+  const result = spawnSync(process.execPath, [comparator, file], {
     input: actual,
     encoding: 'utf8'
   })
@@ -60,6 +60,6 @@ test('rejects malformed report output', t => {
   assert.equal(verify(t, 'not valid Turtle').status, 1)
 })
 
-test('preserves ordinary non-RDF approval comparisons', t => {
-  assert.equal(verify(t, 'plain text\n', 'plain text\n').status, 0)
+test('rejects empty report output', t => {
+  assert.equal(verify(t, '').status, 1)
 })

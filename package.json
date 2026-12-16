@@ -65,7 +65,6 @@
     "rdf-validate-shacl": "^0.6.5",
     "respec": "^35.0.0",
     "serve": "^14.2.4",
-    "standard": "^17.1.0",
-    "ts-node": "^10.9.2"
+    "standard": "^17.1.0"
   }
 }

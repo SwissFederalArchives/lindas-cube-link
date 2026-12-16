@@ -28,8 +28,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci
-          git apply --ignore-whitespace patches/approvals-rdf.patch
-          node --test test/approvals-rdf.test.js
+          node --test test/compare-rdf.test.js
 
       - name: Run tests
         shell: sh
@@ -76,8 +75,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci
-          git apply --ignore-whitespace patches/approvals-rdf.patch
-          node --test test/approvals-rdf.test.js
+          node --test test/compare-rdf.test.js
 
       - name: Run tests
         shell: sh
